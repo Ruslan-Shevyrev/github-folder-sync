@@ -25,6 +25,8 @@ def error_text(message):
     """Translate rendered Git, settings and cache errors from older snapshots."""
     if _language == DEFAULT_LANGUAGE:
         return message
+    if "\n" in message:
+        return "\n".join(error_text(line) for line in message.split("\n"))
     key = _source_keys.get(message)
     if key is not None:
         return tr(key)

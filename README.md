@@ -25,7 +25,7 @@ The top-right menus switch between Russian and English and between **Dark** and 
 ## Branches and row actions
 
 - **Green** means the branch points to the same commit on both sides. **Red** marks the side that is behind. **Yellow** marks the side that is ahead or the only side with the branch. **Gray** marks diverged branches or an incomplete history.
-- **↻** refreshes one row. **↓** clones a missing repository, creates a missing local branch, or pulls into a local branch that is behind. Pull uses `git pull --ff-only` and requires the target branch to be checked out with a clean working tree. The arrows in the branch column indicate direction.
+- **↻** refreshes one row. **↓** clones a missing repository, creates a missing local branch, or pulls into a local branch that is behind. Pull uses `git pull --ff-only` and requires a clean working tree. The app switches to the target branch when needed and returns to the original checkout afterward. The arrows in the branch column indicate direction.
 - **Trash** deletes the local folder and its contents permanently after confirmation.
 - Click a local path to open it in the system file manager or a GitHub URL to open it in your browser. If Git reports that `origin` points to another repository, click the message to review the current URL and confirm the correction.
 

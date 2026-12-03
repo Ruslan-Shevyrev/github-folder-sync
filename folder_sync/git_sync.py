@@ -56,13 +56,37 @@ def sync_from_github(path, url, branch, token=""):
 
     if branch.status != "behind":
         raise BranchError("Это состояние ветки не поддерживает обновление.")
-    head = git(local, "symbolic-ref", "--quiet", "HEAD", allowed=(0, 1)).stdout.strip()
-    if head != ref:
-        raise BranchError(f"Переключитесь на ветку «{branch.name}» в локальном репозитории и повторите обновление.")
     if git(local, "status", "--porcelain", "--untracked-files=all").stdout.strip():
         raise BranchError("В рабочей папке есть изменения. Сохраните их перед обновлением.")
-    github_git(local, "-c", "pull.squash=false", "pull", "--ff-only", "--no-rebase", "--no-autostash",
-        "--no-recurse-submodules", url, ref, timeout=300, token=token)
+
+    head = git(local, "symbolic-ref", "--quiet", "HEAD", allowed=(0, 1)).stdout.strip()
+    restore = ()
+    if head != ref:
+        original_commit = git(local, "rev-parse", "--verify", "HEAD", allowed=(0, 128))
+        if original_commit.returncode:
+            raise BranchError("Текущая ветка ещё не содержит коммитов. Переключитесь на нужную ветку вручную.")
+        if head:
+            restore = ("--", head.removeprefix("refs/heads/"))
+        else:
+            restore = ("--detach", original_commit.stdout.strip())
+        git(local, "switch", "--no-guess", "--no-overwrite-ignore", "--", branch.name)
+
+    pull_error = None
+    try:
+        github_git(local, "-c", "pull.squash=false", "pull", "--ff-only", "--no-rebase", "--no-autostash",
+            "--no-recurse-submodules", url, ref, timeout=300, token=token)
+    except BranchError as error:
+        pull_error = error
+        raise
+    finally:
+        if restore:
+            try:
+                git(local, "switch", "--no-guess", "--no-overwrite-ignore", *restore)
+            except BranchError as error:
+                message = "Не удалось вернуться к исходному состоянию HEAD «{target}».".format(target=restore[-1])
+                if pull_error is not None:
+                    message = f"{pull_error}\n{message}"
+                raise BranchError(message) from error
 
 
 def clone_from_github(destination, url, branch, token=""):
