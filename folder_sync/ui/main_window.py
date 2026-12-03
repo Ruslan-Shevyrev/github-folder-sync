@@ -100,6 +100,7 @@ def run_window(root, language, theme, preferences_path, snapshot=None):
     counts = Counter()
     all_rows = {}
     only_problems = tk.BooleanVar(master=root, value=False)
+    only_local = tk.BooleanVar(master=root, value=False)
     compared = None
     active_cache = None
     from_cache = False
@@ -123,7 +124,7 @@ def run_window(root, language, theme, preferences_path, snapshot=None):
             return
         next_window = (new_language, new_theme, {
             "folder": folder.get(), "login": login.get(), "profile": profile_name.get(),
-            "only_problems": only_problems.get(), "rows": list(all_rows.values()),
+            "only_problems": only_problems.get(), "only_local": only_local.get(), "rows": list(all_rows.values()),
             "expanded": expanded, "cached": from_cache, "compared": compared, "cache": active_cache,
         })
         root.quit()
@@ -431,15 +432,23 @@ def run_window(root, language, theme, preferences_path, snapshot=None):
     table_notes.grid(row=5, column=0, columnspan=3, sticky="ew", padx=16, pady=(14, 14))
     cache_notice = label_widget(table_notes, text=tr("cache.notice"), muted=True)
     cache_notice.configure(text_color=theme_color("branch_red"))
-    cache_notice.grid(row=0, column=1, sticky="w", padx=(12, 0))
+    cache_notice.grid(row=0, column=2, sticky="w", padx=(12, 0))
     cache_notice.grid_remove()
-    problem_filter = ctk.CTkCheckBox(
-        table_notes, text=tr("filter.attention"), variable=only_problems, font=FONT, text_color=theme_color("text"),
-        fg_color=theme_color("accent"), hover_color=theme_color("accent_hover"), checkmark_color=WHITE, border_color=theme_color("border"), command=lambda: redraw_rows(),
-    )
-    problem_filter.grid(row=0, column=0, sticky="w")
+    def add_filter(key, variable, column):
+        checkbox = ctk.CTkCheckBox(
+            table_notes, text=tr(key), variable=variable, font=FONT, text_color=theme_color("text"),
+            fg_color=theme_color("accent"), hover_color=theme_color("accent_hover"),
+            checkmark_color=WHITE, border_color=theme_color("border"), command=lambda: redraw_rows(),
+        )
+        checkbox.grid(row=0, column=column, sticky="w", padx=(12 if column else 0, 0))
+        return checkbox
+
+    problem_filter = add_filter("filter.attention", only_problems, 0)
+    local_filter = add_filter("filter.local", only_local, 1)
 
     def is_visible(row):
+        if only_local.get() and not row.local_path:
+            return False
         return not only_problems.get() or (
             row.status != "both" or bool(row.branch_error)
             or any(branch.status != "equal" for branch in row.branches)
@@ -583,12 +592,13 @@ def run_window(root, language, theme, preferences_path, snapshot=None):
     button = button_widget(profile_bar, text=tr("button.compare"), primary=True, command=submit)
     button.pack(side="right", padx=8, pady=6)
     controls = (disclosure, folder_input, login_input, profile_input, browse, add_button, save_button,
-                profiles_button, users_button, problem_filter, language_picker, theme_picker, button)
+                profiles_button, users_button, problem_filter, local_filter, language_picker, theme_picker, button)
     if snapshot is not None:
         folder.set(snapshot["folder"])
         login.set(snapshot["login"])
         profile_name.set(snapshot["profile"])
         only_problems.set(snapshot["only_problems"])
+        only_local.set(snapshot.get("only_local", False))
         compared = snapshot["compared"]
         active_cache = snapshot["cache"]
         for row in snapshot["rows"]:

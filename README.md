@@ -4,6 +4,8 @@
 
 A desktop utility for Windows and Linux for comparing local project folders with GitHub repositories. See which repositories exist locally or on GitHub, compare branch commits, and pull or clone from the same table.
 
+![GitHub Folder Sync main window showing repository and branch comparison](assets/screenshots/main-window-en.png)
+
 ## Download and run
 
 Download the archive for your platform from [GitHub Releases](https://github.com/Ruslan-Shevyrev/github-folder-sync/releases) and extract it fully.
@@ -17,7 +19,7 @@ The portable builds include Python. Install Git and make sure it is in `PATH` to
 
 1. Click **Add user**, enter your GitHub username, and select the saved user.
 2. Choose a **Local folder** with **Browse…**, or enter its path. The app matches the immediate subfolders to repository names without regard to case.
-3. Click **Compare**. The table shows each repository's location, GitHub visibility, and branch status. Select **Needs attention** to show only missing counterparts, branch differences, and errors.
+3. Click **Compare**. The table shows each repository's location, GitHub visibility, and branch status. Select **Needs attention** to show only missing counterparts, branch differences, and errors. Select **Local only** to show repositories with a local folder, including those also on GitHub. Enable both filters to show local repositories that need attention.
 4. Click **Save as profile** to keep the folder and user together. Mark a profile as the default to load it at startup. Use **View users** and **View profiles** to manage saved entries.
 
 The top-right menus switch between Russian and English and between **Dark** and **Light**. The app remembers both choices. The first launch uses the dark theme.
@@ -39,7 +41,7 @@ Enter the token directly or use `v{VARIABLE_NAME}` to read it from an environmen
 
 The app stores settings in `settings/settings.json` and the last comparison for each profile in `cache/`, next to the executable or in the project root when running from source. If the app cannot write there, it uses the same subfolders under `%LOCALAPPDATA%\GitHubFolderSync` on Windows or `$XDG_DATA_HOME/GitHubFolderSync` on Linux. The default Linux location is `~/.local/share/GitHubFolderSync`. Git ignores both folders in the project.
 
-Selecting a profile with a saved result opens its table immediately and shows **Cached results** above it. Click **Compare** for fresh results. The **Needs attention** filter works on the loaded table without contacting GitHub.
+Selecting a profile with a saved result opens its table immediately and shows **Cached results** above it. Click **Compare** for fresh results. Both filters work on the loaded table without contacting GitHub.
 
 ## Run from source
 

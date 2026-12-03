@@ -84,6 +84,7 @@ MESSAGES = {
     "error.folder_unavailable": 'Folder unavailable: {path}',
     "error.open_folder": 'Could not open folder',
     "cache.notice": 'Cached results',
+    "filter.local": "Local only",
     "filter.attention": 'Needs attention',
     "compare.load_prompt": 'Click Compare to load results.',
     "cache.save_error": '  ·  Could not save the cache.',

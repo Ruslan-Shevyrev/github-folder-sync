@@ -84,6 +84,7 @@ MESSAGES = {
     "error.folder_unavailable": 'Папка недоступна: {path}',
     "error.open_folder": 'Не удалось открыть папку',
     "cache.notice": 'Данные из кэша',
+    "filter.local": "Только локально",
     "filter.attention": 'Требуют внимания',
     "compare.load_prompt": 'Нажмите «Сравнить», чтобы получить данные.',
     "cache.save_error": '  ·  Не удалось сохранить кэш.',
