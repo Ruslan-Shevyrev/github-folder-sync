@@ -78,6 +78,7 @@ MESSAGES = {
     "repo.clone": 'Clone',
     "branch.line": '\nBranch: {branch_name}',
     "error.origin_address": 'Could not determine the URL',
+    "origin.use_ssh": "Switch origin to SSH",
     "origin.fix": 'Fix origin',
     "origin.command": 'Current origin:\n{display_origin}\n\nCommand:\n{command}',
     "button.ok": 'OK',

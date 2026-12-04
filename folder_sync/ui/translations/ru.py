@@ -78,6 +78,7 @@ MESSAGES = {
     "repo.clone": 'Клонировать',
     "branch.line": '\nВетка: {branch_name}',
     "error.origin_address": 'Не удалось определить адрес',
+    "origin.use_ssh": "Перевести origin на SSH",
     "origin.fix": 'Исправление origin',
     "origin.command": 'Текущий origin:\n{display_origin}\n\nКоманда:\n{command}',
     "button.ok": 'ОК',

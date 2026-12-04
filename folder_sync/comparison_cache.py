@@ -105,7 +105,7 @@ def load_cache(path):
                 folder = Path(values["local_path"])
                 if folder.is_dir() and not (folder / ".git").exists():
                     values["branch_error"] = NO_LOCAL_REPOSITORY
-            rows.append(Match(**values, branches=tuple(Branch(**branch) for branch in branches)))
+            rows.append(Match(**values, origin_http=row.get("origin_http") is True, branches=tuple(Branch(**branch) for branch in branches)))
         return rows
     except (OSError, ValueError, TypeError, KeyError):
         return None

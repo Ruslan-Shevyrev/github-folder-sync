@@ -277,7 +277,16 @@ class ResultsTable(ctk.CTkFrame):
                                  hint=tr("button.delete"))
                 cell = f"button-{button}"
             elif column == "branches":
-                bottom = max(bottom, self.draw_branches(row, x + 8, top + 6, sync_x, sync_slots) + 6)
+                branch_x = x + 8
+                branch_bottom = self.draw_branches(row, branch_x, top + 6, sync_x, sync_slots)
+                if row.origin_http and not row.origin_mismatch and self.on_fix_origin is not None:
+                    item = self.text(branch_x, branch_bottom + 2, tr("origin.use_ssh"), theme_color("link"))
+                    self.canvas.itemconfigure(item, disabledfill=theme_color("disabled_icon"))
+                    self.register_action(item)
+                    self.bind_link(item, lambda: self.on_fix_origin(row) if self.actions_enabled else None)
+                    _, _, right, branch_bottom = self.canvas.bbox(item)
+                    self.branch_widths[row.name] = max(self.branch_widths.get(row.name, 0), right - branch_x + 16)
+                bottom = max(bottom, branch_bottom + 6)
             elif column == "status":
                 item = self.text(x + 29, top + 6, value, foreground)
                 _, upper, right, lower = self.canvas.bbox(item)

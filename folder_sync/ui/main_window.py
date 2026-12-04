@@ -325,7 +325,7 @@ def run_window(root, language, theme, preferences_path, snapshot=None):
                     candidate = Path(base_path).expanduser().absolute() / row.name
                     local_path = str(candidate) if candidate.is_dir() else ""
                     updated = replace(row, local_path=local_path, branches=(),
-                                      branch_error="Не удалось перепроверить ветки.", origin_name="")
+                                      branch_error="Не удалось перепроверить ветки.", origin_name="", origin_http=False)
                     if not updated.local_path and not updated.github_url:
                         updated = None
             results.put(("row_updated", (row, updated, "\n".join(errors))))
@@ -375,26 +375,28 @@ def run_window(root, language, theme, preferences_path, snapshot=None):
         )
 
     def request_fix_origin(row):
-        if not can_update_row() or not row.origin_mismatch:
+        if not can_update_row() or not (row.origin_mismatch or row.origin_http):
             return
         path = Path(row.local_path)
         try:
             current = read_local_origin(path)
-            if not current or github_repository(current) == github_repository(row.github_url):
+            if not current or (github_repository(current) == github_repository(row.github_url)
+                               and not current.lower().startswith(("http://", "https://"))):
                 request_refresh(row)
                 return
-            target = corrected_origin(row.github_url, current)
+            target = corrected_origin(row.github_url)
         except (BranchError, OSError) as error:
             modal_message(tr("error.origin_address"), str(error), parent=root)
             return
         display_origin = re.sub(r"(?<=://)[^/\s@]+@", "***@", current)
+        title = tr("origin.fix" if row.origin_mismatch else "origin.use_ssh")
         command = f'git remote set-url origin "{target}"'
         set_busy(True)
         confirm_action(
-            root, tr("origin.fix"),
+            root, title,
             tr("origin.command", display_origin=display_origin, command=command),
             tr("button.ok"),
-            lambda: run_row_action(row, tr("origin.fix"), lambda: change_origin(path, current, target)),
+            lambda: run_row_action(row, title, lambda: change_origin(path, current, target)),
             on_cancel=lambda: set_busy(False),
         )
 

@@ -4,14 +4,12 @@ from pathlib import Path
 from .branches import BranchError, branch_refs, git, github_git, github_repository
 
 
-def corrected_origin(url, current):
+def corrected_origin(url):
     match = re.fullmatch(r"https://github\.com/([A-Za-z0-9-]+/[A-Za-z0-9_.-]+)", url)
     if not match:
         raise BranchError("Не удалось определить адрес репозитория GitHub.")
     repository = match[1]
-    if current.lower().startswith(("git@", "ssh://")):
-        return f"git@github.com:{repository}.git"
-    return f"https://github.com/{repository}.git"
+    return f"git@github.com:{repository}.git"
 
 
 def read_local_origin(path):

@@ -9,7 +9,7 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import quote, urlsplit
 from urllib.request import Request, urlopen
 
-from .branches import Branch, BranchError, OriginMismatch, compare_branches
+from .branches import Branch, BranchError, OriginMismatch, compare_branches, git
 
 
 def repository_name(remote):
@@ -33,6 +33,7 @@ class Match:
     branch_error: str = ""
     origin_name: str = ""
     visibility: str = ""
+    origin_http: bool = False
 
     @property
     def origin_mismatch(self):
@@ -170,8 +171,12 @@ def compare(folder, login, token=""):
 
 
 def with_branches(row, token=""):
+    origin = None
     try:
-        return replace(row, branches=compare_branches(row.local_path, row.github_url, token),
+        if row.local_path and row.github_url and (Path(row.local_path) / ".git").exists():
+            origin = git(row.local_path, "config", "--get", "remote.origin.url", allowed=(0, 1)).stdout.strip()
+        row = replace(row, origin_http=bool(origin and origin.lower().startswith(("http://", "https://"))))
+        return replace(row, branches=compare_branches(row.local_path, row.github_url, token, origin=origin),
                        branch_error="", origin_name="")
     except OriginMismatch as error:
         return replace(row, branches=(), branch_error=str(error), origin_name=repository_name(error.origin))

@@ -99,13 +99,14 @@ def relationship(path, local, remote, shallow):
     return "unknown" if shallow else "diverged"
 
 
-def compare_branches(path, url, token=""):
+def compare_branches(path, url, token="", *, origin=None):
     local = {}
     if path:
         if not (Path(path) / ".git").exists():
             raise BranchError(NO_LOCAL_REPOSITORY)
         if url:
-            origin = git(path, "config", "--get", "remote.origin.url", allowed=(0, 1)).stdout.strip()
+            if origin is None:
+                origin = git(path, "config", "--get", "remote.origin.url", allowed=(0, 1)).stdout.strip()
             if not origin:
                 raise BranchError("У локального репозитория отсутствует origin.")
             if github_repository(origin) != github_repository(url):
