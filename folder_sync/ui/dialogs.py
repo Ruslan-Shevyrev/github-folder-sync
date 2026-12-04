@@ -4,7 +4,7 @@ from tkinter import ttk
 
 import customtkinter as ctk
 
-from .app_theme import WHITE, theme_color
+from .app_theme import theme_color
 from .dialog_position import center_windows_dialog
 from .localization import error_text, tr
 from .wide_combobox import WideComboBox
@@ -15,7 +15,7 @@ FONT = ("Segoe UI", 13)
 
 def button_widget(parent, *, primary=False, **options):
     return ctk.CTkButton(
-        parent, font=FONT, text_color=WHITE if primary else theme_color("text"), text_color_disabled=theme_color("disabled_text"),
+        parent, font=FONT, text_color=theme_color("accent_text") if primary else theme_color("text"), text_color_disabled=theme_color("disabled_text"),
         fg_color=theme_color("accent") if primary else theme_color("field"), hover_color=theme_color("accent_hover") if primary else theme_color("hover"),
         border_width=0 if primary else 1, border_color=theme_color("border"), corner_radius=8,
         width=110, height=34, **options

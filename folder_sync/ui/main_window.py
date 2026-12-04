@@ -18,7 +18,7 @@ from ..comparison import compare, delete_local_folder, refresh_repository, with_
 from ..comparison_cache import cache_for_profile, load_cache, reconcile_cache, save_cache, sync_cache_locations
 from ..git_sync import change_origin, clone_from_github, corrected_origin, read_local_origin, sync_from_github
 from ..settings import load_settings, resolve_token, save_settings, settings_path
-from .app_theme import THEMES, WHITE, set_theme, theme_color
+from .app_theme import THEMES, set_theme, theme_color
 from .dialog_position import set_windows_titlebar_theme
 from .dialogs import (
     FONT, button_widget, combo_widget, configure_theme, confirm_action, edit_shortcut_on_windows,
@@ -440,7 +440,7 @@ def run_window(root, language, theme, preferences_path, snapshot=None):
         checkbox = ctk.CTkCheckBox(
             table_notes, text=tr(key), variable=variable, font=FONT, text_color=theme_color("text"),
             fg_color=theme_color("accent"), hover_color=theme_color("accent_hover"),
-            checkmark_color=WHITE, border_color=theme_color("border"), command=lambda: redraw_rows(),
+            checkmark_color=theme_color("accent_text"), border_color=theme_color("border"), command=lambda: redraw_rows(),
         )
         checkbox.grid(row=0, column=column, sticky="w", padx=(12 if column else 0, 0))
         return checkbox

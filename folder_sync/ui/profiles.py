@@ -6,7 +6,7 @@ import customtkinter as ctk
 
 from ..comparison_cache import cache_for_profile, save_preferences
 from ..settings import load_settings
-from .app_theme import WHITE, theme_color
+from .app_theme import theme_color
 from .dialogs import (
     FONT, button_widget, combo_widget, create_dialog, dialog_actions, dialog_entry,
     label_widget, modal_message, show_dialog,
@@ -43,7 +43,7 @@ def profile_dialog(parent, profile, on_save, *, users=(), name="", is_default=Fa
         button_widget(frame, text=tr("button.browse"), command=browse).grid(row=2, column=2, padx=(8, 0), pady=(0, 8))
 
     default = tk.BooleanVar(master=dialog, value=is_default)
-    ctk.CTkCheckBox(frame, font=FONT, fg_color=theme_color("accent"), hover_color=theme_color("accent_hover"), checkmark_color=WHITE, border_color=theme_color("border"), text_color=theme_color("text"), text=tr("profile.default_settings"), variable=default).grid(
+    ctk.CTkCheckBox(frame, font=FONT, fg_color=theme_color("accent"), hover_color=theme_color("accent_hover"), checkmark_color=theme_color("accent_text"), border_color=theme_color("border"), text_color=theme_color("text"), text=tr("profile.default_settings"), variable=default).grid(
         row=3, column=1, sticky="w", pady=(0, 10)
     )
     dialog_actions(dialog, frame, 4, name_input, lambda: on_save(
