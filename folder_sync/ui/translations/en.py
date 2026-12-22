@@ -151,5 +151,5 @@ MESSAGES = {
     "error.unsupported_local_directory": 'The selected path is not a regular local folder.',
     "error.compare_directory_read": 'Could not read folder “{root}”.',
     "token.help_title": 'Fine-grained personal access tokens',
-    "token.help_access": 'Read access to code and metadata',
+    "token.help_access": 'Read access to content and metadata',
 }

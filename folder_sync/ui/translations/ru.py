@@ -151,5 +151,5 @@ MESSAGES = {
     "error.unsupported_local_directory": 'Выбранный путь не является обычной локальной папкой.',
     "error.compare_directory_read": 'Не удалось прочитать папку «{root}».',
     "token.help_title": 'Fine-grained personal access tokens',
-    "token.help_access": 'Read access to code and metadata',
+    "token.help_access": 'Read access to content and metadata',
 }
